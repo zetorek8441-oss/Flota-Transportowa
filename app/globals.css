@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Design tokens (see DESIGN.md). Light work surface, navy sidebar, one blue accent.
+   Red / amber / green are status colours only. */
+@theme {
+  --color-page: #eef1f5;
+  --color-card: #ffffff;
+  --color-line: #e3e8ef;
+  --color-ink: #18222f;
+  --color-ink-2: #66727f;
+
+  --color-nav: #0d1829;
+  --color-nav-hover: #16253b;
+  --color-nav-text: #aab7c8;
+
+  --color-brand: #2563eb;
+  --color-brand-dark: #1d4ed8;
+  --color-brand-bg: #e2ebfd;
+
+  --color-danger: #c8202f;
+  --color-danger-bg: #fde7e9;
+  --color-warn: #8a5a00;
+  --color-warn-bg: #fdf1cc;
+  --color-ok: #17713c;
+  --color-ok-bg: #dcf4e4;
+  --color-mute: #4b5766;
+  --color-mute-bg: #e8ecf1;
+}
+
+@theme inline {
+  --font-sans: var(--font-public), ui-sans-serif, sans-serif;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-public), sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.skeleton {
+  background: #dfe5ec;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.5; }
+}
+
+/* One staggered reveal on page load. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.4s ease both; animation-delay: calc(var(--i, 0) * 45ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .skeleton { animation: none; }
+}
